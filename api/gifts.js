@@ -24,9 +24,16 @@ function clean(b) {
   const vt = str(b.verse && b.verse.text, 280), vr = str(b.verse && b.verse.ref, 40);
   const verse = vt ? { text: vt, ref: vr } : null;
   let song = null;
-  if (b.song && /^[A-Za-z0-9]{22}$/.test(b.song.id || '')) {
-    const image = typeof b.song.image === 'string' && /^https:\/\/i\.scdn\.co\//.test(b.song.image) ? b.song.image : null;
-    song = { id: b.song.id, name: str(b.song.name, 200), artist: str(b.song.artist, 200), image };
+  const s = b.song || {};
+  const httpsFrom = (url, re) => (typeof url === 'string' && re.test(url) ? url.slice(0, 500) : null);
+  if (s.src === 'apple' && /^\d{1,15}$/.test(s.id || '')) {
+    const preview = httpsFrom(s.preview, /^https:\/\/[a-z0-9.-]+\.(?:apple|mzstatic)\.com\//);
+    if (preview) song = { src: 'apple', id: s.id, name: str(s.name, 200), artist: str(s.artist, 200),
+      image: httpsFrom(s.image, /^https:\/\/[a-z0-9.-]+\.mzstatic\.com\//), preview,
+      link: httpsFrom(s.link, /^https:\/\/music\.apple\.com\//) };
+  } else if (s.src === 'spotify' && /^[A-Za-z0-9]{22}$/.test(s.id || '')) {
+    song = { src: 'spotify', id: s.id, name: str(s.name, 200), artist: str(s.artist, 200),
+      image: httpsFrom(s.image, /^https:\/\/[a-z0-9.-]*(?:scdn\.co|spotifycdn\.com)\//) };
   }
   const email = str(b.email, 200).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Informe um e-mail válido.');

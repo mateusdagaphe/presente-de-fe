@@ -36,7 +36,7 @@
   const phone = (d, curtain, embed) => `<div class="phone"><div class="screen"><div class="g-pg">${window.Gift.html(d, { embed })}</div>${curtain ? '<button class="curt" aria-label="Abrir o presente"><span></span><span></span><em>Toque para abrir seu presente</em></button>' : ''}</div></div>`;
   const DEMO = { occ: 'casamento', to: 'Lúcia e José', from: 'Seus filhos e netos', date: '1985-05-18', time: '', photos: [], song: { id: 'demo', name: 'Ave Maria', artist: 'Exemplo' }, message: 'Quarenta anos de sim, todos os dias. Obrigado por nos ensinarem que o amor de vocês sempre passou por Deus.', verse: { ref: '1 Coríntios 13,13', text: VS[5][1] } };
 
-  function go(k) { stop(); clearInterval(poll); (R[k] || home)(); window.scrollTo(0, 0); const h = v.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  function go(k) { stop(); clearInterval(poll); if (window.__pv) window.__pv.pause(); (R[k] || home)(); window.scrollTo(0, 0); const h = v.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
   function bind() { v.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go)); }
   document.getElementById('home').onclick = () => go('home');
   document.getElementById('hcta').onclick = () => go('w1');
@@ -59,7 +59,7 @@
       <details><summary>O presente fica no ar para sempre?</summary><p>Sim. Você paga uma vez e a página fica no ar, sem mensalidade.</p></details>
       <details><summary>Funciona em qualquer celular?</summary><p>Sim. É só apontar a câmera para o QR Code. Não precisa baixar aplicativo.</p></details>
       <details><summary>Em quanto tempo recebo?</summary><p>Assim que o pagamento for aprovado, o QR Code aparece na tela e chega no seu e-mail. No Pix, costuma levar poucos segundos.</p></details>
-      <details><summary>Posso escolher qualquer música?</summary><p>Sim, qualquer música do Spotify: um louvor, um canto da Missa ou a música de vocês. Quem recebe toca no play para ouvir.</p></details>
+      <details><summary>Posso escolher qualquer música?</summary><p>Sim: um louvor, um canto da Missa ou a música de vocês. Você busca pelo nome e um trecho começa a tocar quando a cortina abre. Também dá para colar o link de uma música do Spotify.</p></details>
       <details><summary>Posso escrever meu próprio versículo?</summary><p>Pode. Há sugestões prontas, mas você pode escrever o versículo que marcou a história de vocês.</p></details></section>
       <section class="band cta" style="max-width:none"><h2>O presente mais bonito é o que fala de Deus.</h2><p style="opacity:.85">Crie agora, leva menos de 5 minutos.</p><button class="btn gold" data-go="w1">Criar o meu presente →</button></section>`;
     bind(); stop = window.Gift.start(v, DEMO);
@@ -116,14 +116,15 @@
   }
   let sTimer = null;
   function w3() {
-    wz(3, 'As fotos e a música', 'Fotos são opcionais (até 5). A música aparece com o player do Spotify.', `
+    wz(3, 'As fotos e a música', 'Fotos são opcionais (até 5). A música começa a tocar quando a cortina abre.', `
       <label class="drop" for="pf">Toque para escolher as fotos<br><span class="small">JPEG, PNG ou HEIC · até 5 fotos</span><input id="pf" type="file" accept="image/*" multiple></label>
       <p class="err" id="pe" role="alert"></p>
       <div class="thumbs">${D.photos.map((p, i) => `<div><img src="${p}" alt="Foto ${i + 1}"><button data-rm="${i}" aria-label="Remover foto ${i + 1}">×</button></div>`).join('')}</div>
-      <label for="sq">Música do Spotify (opcional)</label><input id="sq" type="search" placeholder="Buscar — ex.: Noite Feliz" autocomplete="off">
+      <label for="sq">Música (opcional)</label><input id="sq" type="search" placeholder="Buscar música ou artista — ex.: Noite Feliz" autocomplete="off">
       <div class="res" id="rs" aria-live="polite"></div><p class="small" style="margin:10px 0 4px">Sugestões de um toque:</p>
       <div class="chips" style="justify-content:flex-start">${SUGGEST.map(s => `<button class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-      ${D.song ? `<p class="small" style="margin-top:14px">Escolhida: <b>${esc(D.song.name)}</b> · ${esc(D.song.artist)} <button class="chip" id="ns">Tirar música</button></p>` : ''}`, () => true);
+      <label for="sl">Ou cole o link de uma música do Spotify</label><input id="sl" inputmode="url" placeholder="https://open.spotify.com/track/..." autocomplete="off"><p class="small" id="sm" aria-live="polite" style="min-height:20px;margin:6px 0 0"></p>
+      ${D.song ? `<p class="small" style="margin-top:14px">Escolhida: <b>${esc(D.song.name)}</b>${D.song.artist ? ' · ' + esc(D.song.artist) : ''}${D.song.src === 'spotify' ? ' (Spotify)' : ''} <button class="chip" id="ns">Tirar música</button></p>` : ''}`, () => true);
     document.getElementById('pf').onchange = async e => {
       const fs = [...e.target.files].slice(0, 5 - D.photos.length);
       for (const f of fs) { try { D.photos.push(await shrink(f)); } catch (err) { document.getElementById('pe').textContent = 'Não consegui abrir uma das fotos. Tente outra (JPEG ou PNG).'; } }
@@ -136,14 +137,23 @@
       if (!q) { rs.innerHTML = ''; return; }
       rs.innerHTML = '<p class="small" style="margin:0">Buscando…</p>';
       try {
-        const r = await fetch('/api/spotify?q=' + encodeURIComponent(q)); const j = await r.json();
+        const r = await fetch('/api/music?q=' + encodeURIComponent(q)); const j = await r.json();
         if (!r.ok) throw new Error(j.error || 'erro');
         rs.innerHTML = j.tracks.length ? j.tracks.map((t, i) => `<button data-i="${i}">${t.image ? `<img src="${esc(t.image)}" alt="">` : ''}<span>${esc(t.name)}<small>${esc(t.artist)}</small></span></button>`).join('') : '<p class="small" style="margin:0">Nenhuma música encontrada. Tente outro nome.</p>';
         rs.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { D.song = j.tracks[+b.dataset.i]; w3(); });
-      } catch (e) { rs.innerHTML = '<p class="small" style="margin:0">A busca do Spotify não respondeu agora. Tente de novo em instantes.</p>'; }
+        rs.querySelectorAll('[data-i]').forEach((b, i) => { const t = j.tracks[i]; if (!t.preview) return; const pv = document.createElement('button'); pv.type = 'button'; pv.className = 'chip'; pv.textContent = 'Ouvir'; pv.setAttribute('aria-label', 'Ouvir trecho de ' + t.name); pv.onclick = ev => { ev.stopPropagation(); const a = window.__pv || (window.__pv = new Audio()); if (a.src === t.preview && !a.paused) { a.pause(); pv.textContent = 'Ouvir'; return; } a.src = t.preview; a.play().catch(() => {}); pv.textContent = 'Pausar'; }; b.after(pv); });
+      } catch (e) { rs.innerHTML = '<p class="small" style="margin:0">A busca de músicas não respondeu agora. Tente de novo em instantes.</p>'; }
     };
     sq.oninput = () => { clearTimeout(sTimer); sTimer = setTimeout(() => search(sq.value.trim()), 350); };
     v.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sq.value = b.dataset.s; search(b.dataset.s); });
+    const sl = document.getElementById('sl'), sm = document.getElementById('sm');
+    sl.oninput = async () => {
+      const val = sl.value.trim(); if (!val) { sm.textContent = ''; return; }
+      if (!/open\.spotify\.com\/(intl-[a-z-]+\/)?track\//.test(val)) { sm.textContent = 'Cole o link de uma música (no Spotify: Compartilhar › Copiar link da música).'; return; }
+      sm.textContent = 'Buscando a música…';
+      try { const r = await fetch('/api/music?url=' + encodeURIComponent(val)); const j = await r.json(); if (!r.ok) throw new Error(j.error); D.song = j.track; w3(); }
+      catch (e) { sm.textContent = (e && e.message) || 'Não encontrei essa música.'; }
+    };
   }
   function w4() {
     const n = D.to.trim() || 'você';

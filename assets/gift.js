@@ -40,11 +40,15 @@
     const star = '<svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l9 33 33 11-33 11-9 33-9-33L8 50l33-11z" fill="#E9B949"/></svg>';
     const photos = d.photos || [];
     const song = d.song && d.song.id ? d.song : null;
-    const player = song
-      ? (opts.embed !== false
-        ? `<iframe class="g-sp" title="Música: ${esc(song.name)}" src="https://open.spotify.com/embed/track/${encodeURIComponent(song.id)}?utm_source=generator&theme=0" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
-        : `<div class="g-pl"><i></i><div><b>${esc(song.name)}</b><span>${esc(song.artist || '')}</span></div></div>`)
-      : '';
+    let player = '';
+    if (song && song.src === 'spotify' && opts.embed !== false) {
+      player = `<iframe class="g-sp" title="Música: ${esc(song.name)}" src="https://open.spotify.com/embed/track/${encodeURIComponent(song.id)}?utm_source=generator&theme=0" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    } else if (song) {
+      const canPlay = song.src === 'apple' && song.preview && opts.embed !== false;
+      player = `<div class="g-pl">${song.image ? `<img src="${esc(song.image)}" alt="">` : ''}<div style="flex:1"><b>${esc(song.name)}</b><span>${esc(song.artist || '')}${canPlay ? ' · trecho de 30 s' : ''}</span></div>
+        ${canPlay ? `<button type="button" class="g-play" aria-label="Tocar a música">▶</button><audio preload="none" src="${esc(song.preview)}"></audio>` : '<i></i>'}</div>
+        ${canPlay && song.link ? `<a class="g-am" href="${esc(song.link)}" target="_blank" rel="noopener">Ouvir completa no Apple Music</a>` : ''}`;
+    }
     return `<div class="g-k">Um presente de fé para</div><h2 class="g-to">${esc(to)}</h2>
     <div class="g-ph">${photos.length ? `<img src="${esc(photos[0])}" alt="Foto do presente">` : star}</div>
     <h3 class="g-h">${o.head}</h3><div class="g-live">${counter(d)}</div>
@@ -63,9 +67,19 @@
       let i = 0;
       timers.push(setInterval(() => { const img = root.querySelector('.g-ph img'); if (!img) return; i = (i + 1) % photos.length; img.src = photos[i]; }, 3000));
     }
+    const audio = root.querySelector('audio'), btn = root.querySelector('.g-play');
+    const sync = () => { if (btn) { btn.textContent = audio.paused ? '▶' : '❚❚'; btn.setAttribute('aria-label', audio.paused ? 'Tocar a música' : 'Pausar a música'); } };
+    const play = () => { if (audio) audio.play().then(sync).catch(sync); };
+    if (audio && btn) {
+      btn.addEventListener('click', () => { if (audio.paused) play(); else { audio.pause(); sync(); } });
+      audio.addEventListener('ended', sync); audio.addEventListener('pause', sync);
+    }
     const c = root.querySelector('.curt');
-    if (c) c.addEventListener('click', () => c.classList.add('open'));
-    return () => timers.forEach(clearInterval);
+    if (c) c.addEventListener('click', () => { c.classList.add('open'); play(); });
+    timers.push(null);
+    const cleanup = () => { if (audio) audio.pause(); };
+    root.__giftCleanup = cleanup;
+    return () => { timers.forEach(t => t && clearInterval(t)); cleanup(); };
   }
   window.Gift = { OCC, html, start, esc };
 })();
