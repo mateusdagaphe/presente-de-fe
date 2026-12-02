@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presente de Fé · Teatro da Bíblia</title>
+<meta name="description" content="Um presente de fé que se abre com o celular: foto, contador, música, mensagem e uma bênção, entregue por QR Code na hora.">
+<meta property="og:title" content="Presente de Fé · Teatro da Bíblia">
+<meta property="og:description" content="Crie um presente de fé em QR Code: foto, música, mensagem e uma bênção.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/gift.css">
+<style>
+:root{color-scheme:light;--night:#1E1230;--velvet:#7A1424;--gold:#E9B949;--ink:#241B2F;--mute:#5E566A;--line:#E6DDEA;--soft:#F6F1F8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.08;text-wrap:balance;color:var(--night)}
+a{color:var(--velvet)}
+.bar{background:var(--night);color:#fff;text-align:center;font-size:14px;padding:9px 16px;font-weight:700}.bar b{color:var(--gold)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1080px;margin:0 auto;padding:14px max(5vw,16px)}
+.logo{font:800 22px Fraunces;color:var(--night);background:none;border:0;cursor:pointer;padding:0;text-align:left}.logo small{display:block;font:700 12px "Nunito Sans";color:var(--mute)}
+.btn{appearance:none;border:0;border-radius:999px;min-height:54px;padding:14px 28px;font:800 17px "Nunito Sans";cursor:pointer;background:var(--velvet);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.sm{min-height:44px;padding:10px 18px;font-size:15px;background:#fff;color:var(--velvet);border:1.5px solid var(--velvet)}
+.btn.gold{background:var(--gold);color:var(--night)}.btn.w{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{max-width:1080px;margin:0 auto;padding:24px max(5vw,16px) 56px;text-align:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}.hero p{max-width:580px;margin:14px auto 22px;color:var(--mute);font-size:18px}
+.band{max-width:1080px;margin:0 auto;padding:48px max(5vw,16px)}
+.band h2{font-size:clamp(28px,3.4vw,38px);text-align:center;margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.st{background:var(--soft);border-radius:20px;padding:24px}.st b{font:800 30px Fraunces;color:var(--velvet)}.st h3{font-size:20px;margin:6px 0}.st p{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:8px 16px;font:700 15px "Nunito Sans";cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:800;font-size:17px;padding:12px 0;min-height:44px}details p{margin:0 0 14px;color:var(--mute)}
+.cta{background:var(--night);color:#FFF8EC;text-align:center}.cta h2{color:#FFF8EC}
+.wz{max-width:520px;margin:0 auto;padding:12px max(5vw,16px) 48px}
+.wtop{display:flex;align-items:center;gap:12px;margin:6px 0 22px}.back{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:20px;flex:none}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:4px;background:var(--line)}.dots i.on{width:26px;background:var(--velvet)}
+.wz h1{font-size:32px;text-align:center}.sub{text-align:center;color:var(--mute);margin:8px 0 22px}
+label{display:block;font-weight:800;font-size:14px;margin:16px 0 6px}
+input,textarea,select{width:100%;font:16px "Nunito Sans",sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink);min-height:50px}
+textarea{min-height:150px;resize:vertical;font-family:Fraunces,serif;font-size:18px}
+.cal{border:1.5px solid var(--line);border-radius:20px;padding:16px}
+.calh{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center}
+.calh button{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
+.grid span{font-size:12px;font-weight:800;color:var(--mute);padding:4px 0}
+.grid button{aspect-ratio:1;border:0;border-radius:50%;background:none;cursor:pointer;font:700 15px "Nunito Sans";color:var(--ink);min-height:40px}
+.grid button.sel{background:var(--velvet);color:#fff}.grid button.today{box-shadow:inset 0 0 0 1.5px var(--velvet)}.grid button:disabled{opacity:.25;cursor:default}
+.drop{border:2px dashed #C9B6D6;border-radius:20px;padding:26px;text-align:center;background:var(--soft);cursor:pointer;display:block;font-weight:700}.drop input{display:none}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.thumbs div{position:relative;width:72px;height:72px;border-radius:14px;overflow:hidden}.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:2px;right:2px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+.res{display:grid;gap:6px;margin-top:8px}.res button{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;cursor:pointer;font:700 15px "Nunito Sans";min-height:56px;color:var(--ink)}
+.res img{width:40px;height:40px;border-radius:6px;flex:none;object-fit:cover}.res small{display:block;font-weight:400;color:var(--mute)}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;margin:8px 0 0;font-weight:400;font-size:16px}
+.opt input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--velvet)}
+.opt:has(input:checked){border-color:var(--velvet);background:#FBF5F6}
+.small{font-size:13px;color:var(--mute)}
+.sum{border:1.5px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
+.row{display:flex;justify-content:space-between;gap:12px;margin:6px 0}
+.qr{background:#fff;border-radius:20px;padding:18px;display:grid;justify-items:center;gap:8px;border:1.5px solid var(--line)}.qr img{width:220px;height:220px}
+.err{color:#A3172E;font-weight:700;min-height:22px;margin:10px 0 0}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--velvet);margin:20px auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<header class="hd"><button class="logo" id="home">Presente de Fé<small>do @teatrodabiblia</small></button><button class="btn sm" id="hcta">Criar presente</button></header>
+<main id="v"></main>
+<script src="/assets/gift.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>
