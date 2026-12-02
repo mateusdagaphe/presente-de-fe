@@ -12,7 +12,7 @@ function same(a, b) {
 
 async function emailBuyer(row) {
   const key = process.env.RESEND_API_KEY;
-  if (!key || !row.buyer_email) return;
+  if (!key || !row.buyer_email) return false;
   const url = `${SITE()}/p/${row.slug}`, qr = `${SITE()}/api/qr?slug=${row.slug}`;
   const card = `${SITE()}/cartao.html?s=${row.slug}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -28,7 +28,8 @@ async function emailBuyer(row) {
     headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from: process.env.EMAIL_FROM || 'Presente de Fé <nao-responda@teatrodabiblia.online>', to: [row.buyer_email], subject: `Seu presente de fé para ${row.to_name} está pronto`, html })
   });
-  if (!r.ok) console.error('resend', r.status, await r.text());
+  if (!r.ok) { console.error('resend', r.status, await r.text()); return false; }
+  return true;
 }
 
 export default async function handler(req, res) {
@@ -75,11 +76,17 @@ export default async function handler(req, res) {
     if (!row) { console.warn('webhook sem presente', event, callback, email); return send(res, 200, { ok: true, matched: false }); }
 
     if (APPROVED.includes(event)) {
+      let paid = row;
       if (row.status !== 'paid') {
         const { data: upd, error } = await sb.from('presentes').update({ status: 'paid', paid_at: new Date().toISOString(), order_id: orderId || null })
           .eq('id', row.id).neq('status', 'paid').select('*').maybeSingle();
         if (error) throw error;
-        if (upd) await emailBuyer(upd).catch(e => console.error('email', e));
+        paid = upd;
+      }
+      // Envia o e-mail uma vez; se falhou antes, um reenvio do webhook pela Cakto tenta de novo
+      if (paid && paid.status === 'paid' && !paid.email_sent_at) {
+        const ok = await emailBuyer(paid).catch(e => { console.error('email', e); return false; });
+        if (ok) await sb.from('presentes').update({ email_sent_at: new Date().toISOString() }).eq('id', paid.id);
       }
     } else if (CANCELLED.includes(event)) {
       await sb.from('presentes').update({ status: 'cancelled' }).eq('id', row.id);
