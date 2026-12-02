@@ -43,9 +43,21 @@ export default async function handler(req, res) {
   const event = body.event || body.type || '';
   const data = body.data || {};
   const email = String(data.customer?.email || data.email || '').trim().toLowerCase();
-  const callback = String(data.callback || '');
+  // A Cakto devolve o link usado na compra em data.checkoutUrl, com os parâmetros que mandamos (?callback=<id>)
+  let callback = String(data.callback || '');
+  if (!UUID.test(callback) && data.checkoutUrl) {
+    try { const p = new URL(data.checkoutUrl).searchParams; callback = p.get('callback') || p.get('sck') || ''; } catch (e) {}
+  }
+  if (!UUID.test(callback) && UUID.test(String(data.sck || ''))) callback = String(data.sck);
   const orderId = String(data.id || data.refId || '');
   const sb = db();
+
+  // Só a oferta principal libera um presente (adicionais/order bumps chegam como eventos separados)
+  if (data.offer_type && data.offer_type !== 'main') return send(res, 200, { ok: true, ignored: 'offer_type' });
+  const productId = process.env.CAKTO_PRODUCT_ID;
+  if (productId && data.product && data.product.id && ![data.product.id, data.product.short_id].includes(productId)) {
+    return send(res, 200, { ok: true, ignored: 'product' });
+  }
 
   try {
     // 1) pelo código do presente que vai no link de pagamento; 2) se não vier, pelo e-mail do comprador
