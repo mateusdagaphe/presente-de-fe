@@ -17,8 +17,10 @@ create table if not exists public.presentes (
   buyer_email text not null,
   order_id text,
   created_at timestamptz not null default now(),
-  paid_at timestamptz
+  paid_at timestamptz,
+  email_sent_at timestamptz
 );
+alter table public.presentes add column if not exists email_sent_at timestamptz;
 create index if not exists presentes_email_pending on public.presentes (buyer_email, created_at desc) where status = 'pending';
 create index if not exists presentes_order on public.presentes (order_id);
 

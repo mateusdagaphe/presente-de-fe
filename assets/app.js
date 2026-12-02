@@ -33,7 +33,8 @@
   const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   const verse = () => D.vs === 'own' ? { ref: D.ownR.trim(), text: D.ownT.trim() } : { ref: VS[D.vs][0], text: VS[D.vs][1] };
   const gdata = () => ({ occ: D.occ, to: D.to.trim(), from: D.from.trim(), date: D.date, time: D.time, photos: D.photos, song: D.song, message: D.message.trim(), verse: verse() });
-  const phone = (d, curtain, embed) => `<div class="phone"><div class="screen"><div class="g-pg">${window.Gift.html(d, { embed })}</div>${curtain ? '<button class="curt" aria-label="Abrir o presente"><span></span><span></span><em>Toque para abrir seu presente</em></button>' : ''}</div></div>`;
+  const phone = (d, cover, embed) => `<div class="phone"><div class="screen"><div class="g-pg">${window.Gift.html(d, { embed })}</div>${cover ? window.Gift.cover(d) : ''}</div></div>`;
+  const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8873B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const DEMO = { occ: 'casamento', to: 'Lúcia e José', from: 'Seus filhos e netos', date: '1985-05-18', time: '', photos: [], song: { id: 'demo', name: 'Ave Maria', artist: 'Exemplo' }, message: 'Quarenta anos de sim, todos os dias. Obrigado por nos ensinarem que o amor de vocês sempre passou por Deus.', verse: { ref: '1 Coríntios 13,13', text: VS[5][1] } };
 
   function go(k) { stop(); clearInterval(poll); if (window.__pv) window.__pv.pause(); (R[k] || home)(); window.scrollTo(0, 0); const h = v.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
@@ -43,35 +44,37 @@
 
   function home() {
     const pend = store.get('presente_pendente');
-    v.innerHTML = `<section class="hero">
-      ${pend ? `<p class="sum" style="margin:0 auto 20px;max-width:520px;text-align:left">Você tem um presente para <b>${esc(pend.to)}</b> aguardando pagamento. <button class="btn sm" id="resume" style="margin-top:8px">Ver meu presente</button></p>` : ''}
+    v.innerHTML = `${pend ? `<div style="max-width:1160px;margin:0 auto;padding:0 max(5vw,16px)"><div class="sum" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">Seu presente para <b>${esc(pend.to)}</b> está aguardando o pagamento. <button class="btn sm" id="resume">Ver meu presente</button></div></div>` : ''}
+      <section class="hero"><div>
       <h1>Um presente de fé que se abre com o celular.</h1>
-      <p>Uma página com a foto de vocês, um contador em tempo real, a música que vocês amam, uma mensagem e uma bênção. Entregue por QR Code, na hora.</p>
-      ${phone(DEMO, false, false)}<p class="small" style="margin:10px auto 18px">Exemplo de presente de casamento</p>
-      <button class="btn" data-go="w1">Criar o meu presente →</button></section>
-      <section class="band" style="background:var(--soft);max-width:none"><div style="max-width:1080px;margin:0 auto"><h2>Para cada momento da fé</h2>
+      <p class="lead">Foto, música, uma mensagem do coração, um versículo e uma bênção, numa página só de quem você ama. Entregue por QR Code, na hora.</p>
+      <div class="ctas"><button class="btn" data-go="w1">Criar meu presente</button><span class="small">R$ 19,90 · pronto em 5 minutos</span></div>
+      <div class="trust"><span>${CHECK}Veja como fica antes de pagar</span><span>${CHECK}Pix ou cartão</span><span>${CHECK}Fica no ar para sempre</span></div>
+      </div><div class="stage">${phone(DEMO, false, false)}<p class="cap">Exemplo: presente de bodas</p></div></section>
+      <section style="background:var(--soft)"><div class="band" style="padding-top:56px;padding-bottom:56px"><h2>Para cada momento da fé</h2><p class="sub2">Natal, batizado, casamento, Primeira Comunhão, aniversário e Dia das Mães.</p>
       <div class="chips">${Object.values(OCC).map(o => `<span class="chip">${o.t}</span>`).join('')}</div></div></section>
-      <section class="band"><h2>Pronto em 3 passos</h2><div class="steps">
-      <div class="st"><b>1</b><h3>Você monta</h3><p>Nome, data, fotos, música, mensagem e um versículo. Leva menos de 5 minutos.</p></div>
-      <div class="st"><b>2</b><h3>Vê como ficou</h3><p>A cortina abre e você confere tudo antes de pagar. Depois recebe o QR Code na hora.</p></div>
-      <div class="st"><b>3</b><h3>A surpresa acontece</h3><p>Coloque o QR num cartão, num terço ou numa caixinha. Ao escanear, a página do presente se abre.</p></div></div></section>
-      <section class="band" style="max-width:760px"><h2>Perguntas frequentes</h2>
+      <section class="band"><h2>Pronto em três passos</h2><p class="sub2">Sem aplicativo, sem cadastro. Você monta pelo celular e recebe na hora.</p><div class="steps">
+      <div class="st"><b>1</b><h3>Você monta</h3><p>Nomes, data, fotos, música, mensagem e versículo. Leva menos de cinco minutos.</p></div>
+      <div class="st"><b>2</b><h3>Confere tudo</h3><p>Você abre o presente do jeito que a pessoa vai ver e só então paga.</p></div>
+      <div class="st"><b>3</b><h3>Entrega com o QR Code</h3><p>Cole num cartão, num terço ou numa caixinha. Ao escanear, o presente se abre.</p></div></div></section>
+      <section class="band" style="max-width:760px;padding-top:24px"><h2>Perguntas frequentes</h2><div style="margin-top:24px">
       <details><summary>O presente fica no ar para sempre?</summary><p>Sim. Você paga uma vez e a página fica no ar, sem mensalidade.</p></details>
       <details><summary>Funciona em qualquer celular?</summary><p>Sim. É só apontar a câmera para o QR Code. Não precisa baixar aplicativo.</p></details>
-      <details><summary>Em quanto tempo recebo?</summary><p>Assim que o pagamento for aprovado, o QR Code aparece na tela e chega no seu e-mail. No Pix, costuma levar poucos segundos.</p></details>
-      <details><summary>Posso escolher qualquer música?</summary><p>Sim: um louvor, um canto da Missa ou a música de vocês. Você busca pelo nome e um trecho começa a tocar quando a cortina abre. Também dá para colar o link de uma música do Spotify.</p></details>
-      <details><summary>Posso escrever meu próprio versículo?</summary><p>Pode. Há sugestões prontas, mas você pode escrever o versículo que marcou a história de vocês.</p></details></section>
-      <section class="band cta" style="max-width:none"><h2>O presente mais bonito é o que fala de Deus.</h2><p style="opacity:.85">Crie agora, leva menos de 5 minutos.</p><button class="btn gold" data-go="w1">Criar o meu presente →</button></section>`;
+      <details><summary>Em quanto tempo recebo?</summary><p>Assim que o pagamento é aprovado, o QR Code aparece na tela e chega no seu e-mail. No Pix, costuma levar poucos segundos.</p></details>
+      <details><summary>Posso escolher qualquer música?</summary><p>Sim: um louvor, um canto da Missa ou a música de vocês. Você busca pelo nome e um trecho toca quando o presente é aberto. Também dá para colar um link do Spotify.</p></details>
+      <details><summary>Posso escrever meu próprio versículo?</summary><p>Pode. Há sugestões prontas, mas você pode escrever o versículo que marcou a história de vocês.</p></details></div></section>
+      <section class="band cta"><h2>O presente mais bonito é o que fala de Deus.</h2><p style="margin:12px 0 26px">Crie agora. Leva menos de cinco minutos.</p><button class="btn gold" data-go="w1">Criar meu presente</button></section>
+      <footer class="foot"><span>Presente de Fé · um projeto do Teatro da Bíblia</span><span>Pagamento seguro pela Cakto</span></footer>`;
     bind(); stop = window.Gift.start(v, DEMO);
     const r = document.getElementById('resume'); if (r) r.onclick = () => wait(pend);
   }
 
   function wz(n, title, sub, body, ok) {
-    v.innerHTML = `<section class="wz"><div class="wtop"><button class="back" aria-label="Voltar" data-go="${n === 1 ? 'home' : 'w' + (n - 1)}">←</button><div class="dots">${[1, 2, 3, 4, 5].map(i => `<i class="${i === n ? 'on' : ''}"></i>`).join('')}</div><span class="small" style="margin-left:auto">Etapa ${n} de 5</span></div>
-      <h1>${title}</h1><p class="sub">${sub}</p>${body}<button class="btn w" id="nx" style="margin-top:26px">${n === 5 ? 'Ver como ficou →' : 'Continuar →'}</button></section>`;
+    v.innerHTML = `<div class="wzbg"><section class="wz"><div class="wtop"><button class="back" aria-label="Voltar" data-go="${n === 1 ? 'home' : 'w' + (n - 1)}">←</button><div class="dots">${[1, 2, 3, 4, 5].map(i => `<i class="${i < n ? 'done' : i === n ? 'on' : ''}"></i>`).join('')}</div><span class="small">${n} de 5</span></div>
+      <div class="wcard"><h1>${title}</h1><p class="sub">${sub}</p>${body}<button class="btn w" id="nx" style="margin-top:28px">${n === 5 ? 'Ver como ficou' : 'Continuar'}</button></div></section></div>`;
     bind();
     const nx = document.getElementById('nx'); const chk = () => { nx.disabled = !ok(); }; chk();
-    v.querySelector('.wz').addEventListener('input', chk);
+    v.querySelector('.wcard').addEventListener('input', chk);
     nx.onclick = () => go(n === 5 ? 'prev' : 'w' + (n + 1));
     return chk;
   }
@@ -116,8 +119,8 @@
   }
   let sTimer = null;
   function w3() {
-    wz(3, 'As fotos e a música', 'Fotos são opcionais (até 5). A música começa a tocar quando a cortina abre.', `
-      <label class="drop" for="pf">Toque para escolher as fotos<br><span class="small">JPEG, PNG ou HEIC · até 5 fotos</span><input id="pf" type="file" accept="image/*" multiple></label>
+    wz(3, 'As fotos e a música', 'Fotos são opcionais (até 5). A música começa a tocar quando o presente é aberto.', `
+      <label class="drop" for="pf">Escolher fotos<br><span class="small" style="font-weight:400">JPEG, PNG ou HEIC · até 5 fotos</span><input id="pf" type="file" accept="image/*" multiple></label>
       <p class="err" id="pe" role="alert"></p>
       <div class="thumbs">${D.photos.map((p, i) => `<div><img src="${p}" alt="Foto ${i + 1}"><button data-rm="${i}" aria-label="Remover foto ${i + 1}">×</button></div>`).join('')}</div>
       <label for="sq">Música (opcional)</label><input id="sq" type="search" placeholder="Buscar música ou artista — ex.: Noite Feliz" autocomplete="off">
@@ -166,25 +169,25 @@
     wz(5, 'Um versículo para guardar', 'Escolha um da lista ou escreva o que marcou a história de vocês.', VS.map((x, i) => `<label class="opt"><input type="radio" name="vs" value="${i}" ${D.vs === i ? 'checked' : ''}><span><b>"${x[1]}"</b><br><span class="small">${x[0]}</span></span></label>`).join('') +
       `<label class="opt"><input type="radio" name="vs" value="own" ${D.vs === 'own' ? 'checked' : ''}><span><b>Escrever o versículo de vocês</b></span></label>
       <div id="ow" ${D.vs === 'own' ? '' : 'hidden'}><label for="ot">O versículo</label><textarea id="ot" style="min-height:90px" maxlength="280">${esc(D.ownT)}</textarea><label for="or">Onde está na Bíblia (opcional)</label><input id="or" value="${esc(D.ownR)}" maxlength="40" placeholder="Ex.: 1 Coríntios 13,7"></div>`, () => D.vs !== 'own' || D.ownT.trim().length > 0);
-    v.querySelectorAll('input[name=vs]').forEach(r => r.onchange = () => { D.vs = r.value === 'own' ? 'own' : +r.value; document.getElementById('ow').hidden = D.vs !== 'own'; v.querySelector('.wz').dispatchEvent(new Event('input')); });
+    v.querySelectorAll('input[name=vs]').forEach(r => r.onchange = () => { D.vs = r.value === 'own' ? 'own' : +r.value; document.getElementById('ow').hidden = D.vs !== 'own'; v.querySelector('.wcard').dispatchEvent(new Event('input')); });
     document.getElementById('ot').oninput = e => { D.ownT = e.target.value; };
     document.getElementById('or').oninput = e => { D.ownR = e.target.value; };
   }
   function prev() {
     const d = gdata();
-    v.innerHTML = `<section class="wz" style="text-align:center"><h1>Ficou assim</h1><p class="sub">Toque na cortina para abrir, do jeito que ${esc(d.to)} vai ver.</p>${phone(d, true, true)}
-      <button class="btn w" style="margin-top:22px" data-go="pay">Liberar meu QR Code · ${PRICE}</button><button class="btn sm w" style="margin-top:10px" data-go="w1">Editar</button></section>`;
+    v.innerHTML = `<div class="wzbg"><section class="wz" style="text-align:center"><h1>Ficou assim</h1><p class="sub">Toque em “Abrir presente”, do jeito que ${esc(d.to)} vai ver.</p><div class="stage" style="padding:24px 12px">${phone(d, true, true)}</div>
+      <button class="btn w" style="margin-top:22px" data-go="pay">Liberar meu QR Code · ${PRICE}</button><button class="btn sm w" style="margin-top:10px" data-go="w1">Editar</button></section></div>`;
     bind(); stop = window.Gift.start(v, d);
   }
   function pay() {
     const o = OCC[D.occ];
-    v.innerHTML = `<section class="wz"><div class="wtop"><button class="back" aria-label="Voltar" data-go="prev">←</button><h2 style="font-size:24px">Finalizar pedido</h2></div>
+    v.innerHTML = `<div class="wzbg"><section class="wz"><div class="wtop"><button class="back" aria-label="Voltar" data-go="prev">←</button><h2 style="font-size:28px">Finalizar pedido</h2></div><div class="wcard">
       <div class="sum"><div class="row"><b>Presente de fé para ${esc(D.to)}</b><b>${PRICE}</b></div><div class="small">${o.t} · fica no ar para sempre</div></div>
       <form id="pf2"><label for="em">Seu e-mail (para receber o QR Code)</label><input id="em" type="email" required autocomplete="email" value="${esc(D.email)}" placeholder="voce@email.com">
       <p class="small">Use o mesmo e-mail no pagamento. O QR Code aparece aqui na tela e também chega no seu e-mail.</p>
       <p class="err" id="pe" role="alert"></p>
-      <button class="btn w" id="go" type="submit">Ir para o pagamento →</button></form>
-      <p class="small" style="text-align:center">Pagamento seguro pela Cakto · Pix ou cartão</p></section>`;
+      <button class="btn w" id="go" type="submit">Ir para o pagamento</button></form>
+      </div><p class="small" style="text-align:center;margin-top:14px">Pagamento seguro pela Cakto · Pix ou cartão</p></section></div>`;
     bind();
     document.getElementById('pf2').onsubmit = async e => {
       e.preventDefault();
@@ -196,16 +199,16 @@
         const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Não foi possível salvar.');
         const pend = { id: j.id, slug: j.slug, checkout: j.checkout, to: D.to.trim() };
         store.set('presente_pendente', pend); wait(pend);
-      } catch (err) { pe.textContent = err.message || 'Não foi possível salvar. Tente de novo.'; b.disabled = false; b.textContent = 'Ir para o pagamento →'; }
+      } catch (err) { pe.textContent = err.message || 'Não foi possível salvar. Tente de novo.'; b.disabled = false; b.textContent = 'Ir para o pagamento'; }
     };
   }
   function wait(p) {
     stop(); clearInterval(poll);
-    v.innerHTML = `<section class="wz" style="text-align:center"><h1>Falta só o pagamento</h1>
+    v.innerHTML = `<div class="wzbg"><section class="wz" style="text-align:center"><div class="wcard"><h1>Falta só o pagamento</h1>
       <p class="sub">Seu presente para <b>${esc(p.to)}</b> está salvo. Pague no botão abaixo, que abre em outra aba. Assim que for aprovado, o QR Code aparece aqui sozinho.</p>
       <a class="btn w" href="${esc(p.checkout)}" target="_blank" rel="noopener">Pagar ${PRICE} com Pix ou cartão</a>
       <div class="spin" aria-hidden="true"></div><p class="small" aria-live="polite" id="ws">Aguardando a confirmação do pagamento…</p>
-      <p class="small">Se fechar esta página, o QR Code chega no seu e-mail assim que o pagamento for aprovado.</p></section>`;
+      <p class="small">Se fechar esta página, o QR Code chega no seu e-mail assim que o pagamento for aprovado.</p></div></section></div>`;
     const check = async () => {
       try { const r = await fetch('/api/gifts?id=' + encodeURIComponent(p.id)); const j = await r.json(); if (j.status === 'paid') { clearInterval(poll); store.del('presente_pendente'); done(p); } } catch (e) {}
     };
@@ -213,12 +216,12 @@
   }
   function done(p) {
     const url = location.origin + '/p/' + p.slug;
-    v.innerHTML = `<section class="wz" style="text-align:center"><h1>Seu presente está no ar</h1><p class="sub">Imprima o QR Code e coloque no cartão, no terço ou na caixinha. Ele também foi para o seu e-mail.</p>
-      <div class="qr"><img src="/api/qr?slug=${encodeURIComponent(p.slug)}" alt="QR Code do presente"><b style="color:var(--velvet)">Abra seu presente de fé</b><span class="small" style="word-break:break-all">${esc(url)}</span></div>
+    v.innerHTML = `<div class="wzbg"><section class="wz" style="text-align:center"><div class="wcard"><h1>Seu presente está pronto</h1><p class="sub">Imprima o QR Code e coloque no cartão, no terço ou na caixinha. Ele também foi para o seu e-mail.</p>
+      <div class="qr"><img src="/api/qr?slug=${encodeURIComponent(p.slug)}" alt="QR Code do presente"><b style="font:600 20px 'Cormorant Garamond',serif">Aponte a câmera e abra o presente</b><span class="small" style="word-break:break-all">${esc(url)}</span></div>
       <a class="btn w" style="margin-top:16px" href="/api/qr?slug=${encodeURIComponent(p.slug)}&download=1">Baixar o QR Code</a>
       <a class="btn sm w" style="margin-top:10px" href="/cartao.html?s=${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">Imprimir cartão com o QR</a>
       <button class="btn sm w" style="margin-top:10px" id="cp">Copiar o link do presente</button><p class="small" id="cm" style="min-height:20px"></p>
-      <a class="btn sm w" href="${esc(url)}" target="_blank" rel="noopener">Abrir o presente</a></section>`;
+      <a class="btn sm w" href="${esc(url)}" target="_blank" rel="noopener">Abrir o presente</a></div></section></div>`;
     document.getElementById('cp').onclick = async () => { const m = document.getElementById('cm'); try { await navigator.clipboard.writeText(url); m.textContent = 'Link copiado.'; } catch (e) { m.textContent = url; } };
   }
   const R = { home, w1, w2, w3, w4, w5, prev, pay };

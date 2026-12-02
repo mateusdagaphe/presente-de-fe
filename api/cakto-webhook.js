@@ -16,13 +16,13 @@ async function emailBuyer(row) {
   const url = `${SITE()}/p/${row.slug}`, qr = `${SITE()}/api/qr?slug=${row.slug}`;
   const card = `${SITE()}/cartao.html?s=${row.slug}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const html = `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#241B2F">
-    <h2 style="color:#1E1230">Seu presente de fé para ${esc(row.to_name)} está pronto</h2>
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;color:#17132A;line-height:1.55">
+    <h2 style="font-family:Georgia,serif;font-weight:normal;font-size:26px;color:#17132A">Seu presente de fé para ${esc(row.to_name)} está pronto</h2>
     <p>Imprima o QR Code abaixo e coloque no cartão, no terço ou na caixinha. Quando ${esc(row.to_name)} apontar a câmera, o presente se abre.</p>
     <p style="text-align:center"><img src="${qr}" alt="QR Code do presente" width="240" height="240"></p>
-    <p style="text-align:center"><a href="${url}" style="background:#7A1424;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Abrir o presente</a></p>
+    <p style="text-align:center"><a href="${url}" style="background:#17132A;color:#fff;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:bold">Abrir o presente</a></p>
     <p>Link do presente: <a href="${url}">${url}</a><br>Baixar o QR Code: <a href="${qr}&download=1">clique aqui</a><br>Cartão pronto para imprimir: <a href="${card}">clique aqui</a></p>
-    <p style="color:#5E566A;font-size:13px">Feito com carinho no @teatrodabiblia.</p></div>`;
+    <p style="color:#6B6680;font-size:13px">Presente de Fé · um projeto do Teatro da Bíblia.</p></div>`;
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },

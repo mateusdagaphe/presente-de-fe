@@ -8,66 +8,82 @@
 <meta property="og:title" content="Presente de Fé · Teatro da Bíblia">
 <meta property="og:description" content="Crie um presente de fé em QR Code: foto, música, mensagem e uma bênção.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/gift.css">
 <style>
-:root{color-scheme:light;--night:#1E1230;--velvet:#7A1424;--gold:#E9B949;--ink:#241B2F;--mute:#5E566A;--line:#E6DDEA;--soft:#F6F1F8}
+/* Presente de Fé — visual de marca de presente: papel quente, tinta índigo, dourado discreto */
+:root{color-scheme:light;--ink:#17132A;--ink2:#2D2550;--muted:#6B6680;--line:#E9E5EF;--soft:#F6F4F9;--paper:#FAF8F4;--gold:#B8873B;--gold2:#9A6F2C}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.08;text-wrap:balance;color:var(--night)}
-a{color:var(--velvet)}
-.bar{background:var(--night);color:#fff;text-align:center;font-size:14px;padding:9px 16px;font-weight:700}.bar b{color:var(--gold)}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1080px;margin:0 auto;padding:14px max(5vw,16px)}
-.logo{font:800 22px Fraunces;color:var(--night);background:none;border:0;cursor:pointer;padding:0;text-align:left}.logo small{display:block;font:700 12px "Nunito Sans";color:var(--mute)}
-.btn{appearance:none;border:0;border-radius:999px;min-height:54px;padding:14px 28px;font:800 17px "Nunito Sans";cursor:pointer;background:var(--velvet);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.btn.sm{min-height:44px;padding:10px 18px;font-size:15px;background:#fff;color:var(--velvet);border:1.5px solid var(--velvet)}
-.btn.gold{background:var(--gold);color:var(--night)}.btn.w{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hero{max-width:1080px;margin:0 auto;padding:24px max(5vw,16px) 56px;text-align:center}
-.hero h1{font-size:clamp(34px,5vw,52px)}.hero p{max-width:580px;margin:14px auto 22px;color:var(--mute);font-size:18px}
-.band{max-width:1080px;margin:0 auto;padding:48px max(5vw,16px)}
-.band h2{font-size:clamp(28px,3.4vw,38px);text-align:center;margin-bottom:28px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.04;text-wrap:balance;color:var(--ink);letter-spacing:-.005em}
+a{color:var(--ink)}
+.bar{background:var(--ink);color:rgba(255,255,255,.86);text-align:center;font-size:13px;padding:9px 16px}.bar b{color:#E8C88C;font-weight:600}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1160px;margin:0 auto;padding:18px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:600 24px "Cormorant Garamond",serif;color:var(--ink);background:none;border:0;cursor:pointer;padding:0;text-align:left}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:none}
+.logo small{display:block;font:500 11px Inter,sans-serif;color:var(--muted);margin-top:2px}
+.btn{appearance:none;border:0;border-radius:999px;min-height:52px;padding:14px 26px;font:600 16px Inter,sans-serif;cursor:pointer;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--ink2)}.btn:active{transform:translateY(1px)}
+.btn.sm{min-height:44px;padding:10px 18px;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.sm:hover{background:var(--soft)}
+.btn.gold{background:#E8C88C;color:var(--ink)}.btn.gold:hover{background:#F0D6A3}.btn.w{width:100%}.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{max-width:1160px;margin:0 auto;padding:28px max(5vw,16px) 72px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,5.4vw,68px)}.hero p.lead{max-width:520px;margin:18px 0 28px;color:var(--muted);font-size:18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:14px;color:var(--muted)}.trust span{display:inline-flex;align-items:center;gap:8px}
+.stage{position:relative;border-radius:32px;padding:36px 20px;background:radial-gradient(80% 60% at 50% 30%,#F3E6CC 0%,#F6F1E8 45%,#F6F4F9 100%)}
+.stage .cap{text-align:center;font-size:13px;color:var(--muted);margin:16px 0 0}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:36px;text-align:center}.hero p.lead{margin-inline:auto}.hero .ctas,.trust{justify-content:center}}
+.band{max-width:1160px;margin:0 auto;padding:72px max(5vw,16px)}
+.band h2{font-size:clamp(32px,3.6vw,46px);text-align:center;margin-bottom:12px}.band .sub2{text-align:center;color:var(--muted);margin:0 auto 36px;max-width:560px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.st{background:var(--soft);border-radius:20px;padding:24px}.st b{font:800 30px Fraunces;color:var(--velvet)}.st h3{font-size:20px;margin:6px 0}.st p{margin:0;color:var(--mute)}
+.st{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}.st b{font:600 34px "Cormorant Garamond",serif;color:var(--gold)}.st h3{font-size:24px;margin:6px 0 8px}.st p{margin:0;color:var(--muted);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.chip{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:8px 16px;font:700 15px "Nunito Sans";cursor:pointer;color:var(--ink)}
-.chip[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
-details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:800;font-size:17px;padding:12px 0;min-height:44px}details p{margin:0 0 14px;color:var(--mute)}
-.cta{background:var(--night);color:#FFF8EC;text-align:center}.cta h2{color:#FFF8EC}
-.wz{max-width:520px;margin:0 auto;padding:12px max(5vw,16px) 48px}
-.wtop{display:flex;align-items:center;gap:12px;margin:6px 0 22px}.back{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:20px;flex:none}
-.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:4px;background:var(--line)}.dots i.on{width:26px;background:var(--velvet)}
-.wz h1{font-size:32px;text-align:center}.sub{text-align:center;color:var(--mute);margin:8px 0 22px}
-label{display:block;font-weight:800;font-size:14px;margin:16px 0 6px}
-input,textarea,select{width:100%;font:16px "Nunito Sans",sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink);min-height:50px}
-textarea{min-height:150px;resize:vertical;font-family:Fraunces,serif;font-size:18px}
-.cal{border:1.5px solid var(--line);border-radius:20px;padding:16px}
-.calh{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center}
-.calh button{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:18px}
+.chip{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:9px 18px;font:500 15px Inter,sans-serif;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s}
+.chip:hover{border-color:#CFC7DA}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:16px;padding:18px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;color:var(--muted)}details[open] summary::after{content:"−"}details p{margin:0 0 18px;color:var(--muted)}
+.cta{background:radial-gradient(120% 90% at 50% 0%,#3A2F66 0%,#1C1733 55%,#120F21 100%);color:#FAF8F4;text-align:center;max-width:none}.cta h2{color:#FAF8F4}.cta p{color:rgba(250,248,244,.75)}
+.foot{max-width:1160px;margin:0 auto;padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:13px;color:var(--muted)}
+.wzbg{background:var(--soft);min-height:calc(100dvh - 120px)}
+.wz{max-width:560px;margin:0 auto;padding:20px max(5vw,16px) 56px}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px 24px;box-shadow:0 20px 40px -28px rgba(23,19,42,.25)}
+.wtop{display:flex;align-items:center;gap:14px;margin:4px 0 18px}.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;flex:none;color:var(--ink)}
+.dots{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.dots i{height:4px;border-radius:2px;background:var(--line)}.dots i.on,.dots i.done{background:var(--ink)}
+.wz h1{font-size:clamp(30px,6vw,38px);text-align:center}.sub{text-align:center;color:var(--muted);margin:10px 0 24px;font-size:15px}
+label{display:block;font-weight:600;font-size:14px;margin:18px 0 8px}
+input,textarea,select{width:100%;font:16px Inter,sans-serif;border:1px solid #DCD6E4;border-radius:14px;padding:13px 15px;background:#fff;color:var(--ink);min-height:52px;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--ink2);box-shadow:0 0 0 4px rgba(45,37,80,.08);outline:none}
+textarea{min-height:150px;resize:vertical;font:italic 500 20px/1.4 "Cormorant Garamond",serif}
+.cal{border:1px solid var(--line);border-radius:20px;padding:16px}
+.calh{display:grid;grid-template-columns:40px minmax(0,1.3fr) minmax(0,1fr) 40px;gap:6px;align-items:center}
+.calh button{width:40px;height:44px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:18px;color:var(--ink)}
+.calh select{min-height:44px;padding:8px 8px;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
-.grid span{font-size:12px;font-weight:800;color:var(--mute);padding:4px 0}
-.grid button{aspect-ratio:1;border:0;border-radius:50%;background:none;cursor:pointer;font:700 15px "Nunito Sans";color:var(--ink);min-height:40px}
-.grid button.sel{background:var(--velvet);color:#fff}.grid button.today{box-shadow:inset 0 0 0 1.5px var(--velvet)}.grid button:disabled{opacity:.25;cursor:default}
-.drop{border:2px dashed #C9B6D6;border-radius:20px;padding:26px;text-align:center;background:var(--soft);cursor:pointer;display:block;font-weight:700}.drop input{display:none}
-.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.thumbs div{position:relative;width:72px;height:72px;border-radius:14px;overflow:hidden}.thumbs img{width:100%;height:100%;object-fit:cover}
-.thumbs button{position:absolute;top:2px;right:2px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
-.res{display:grid;gap:6px;margin-top:8px}.res button{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;cursor:pointer;font:700 15px "Nunito Sans";min-height:56px;color:var(--ink)}
-.res img{width:40px;height:40px;border-radius:6px;flex:none;object-fit:cover}.res small{display:block;font-weight:400;color:var(--mute)}
-.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;margin:8px 0 0;font-weight:400;font-size:16px}
-.opt input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--velvet)}
-.opt:has(input:checked){border-color:var(--velvet);background:#FBF5F6}
-.small{font-size:13px;color:var(--mute)}
-.sum{border:1.5px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
-.row{display:flex;justify-content:space-between;gap:12px;margin:6px 0}
-.qr{background:#fff;border-radius:20px;padding:18px;display:grid;justify-items:center;gap:8px;border:1.5px solid var(--line)}.qr img{width:220px;height:220px}
-.err{color:#A3172E;font-weight:700;min-height:22px;margin:10px 0 0}
-.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--velvet);margin:20px auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.grid span{font-size:12px;font-weight:600;color:var(--muted);padding:4px 0}
+.grid button{aspect-ratio:1;border:0;border-radius:12px;background:none;cursor:pointer;font:500 15px Inter,sans-serif;color:var(--ink);min-height:40px}
+.grid button:hover:not(:disabled){background:var(--soft)}.grid button.sel,.grid button.sel:hover{background:var(--ink);color:#fff}.grid button.today{box-shadow:inset 0 0 0 1px var(--gold)}.grid button:disabled{opacity:.25;cursor:default}
+.drop{border:1.5px dashed #CFC7DA;border-radius:20px;padding:28px;text-align:center;background:var(--soft);cursor:pointer;display:block;font-weight:600;margin:0}.drop input{display:none}.drop:hover{border-color:var(--ink2)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.thumbs div{position:relative;width:76px;height:76px;border-radius:14px;overflow:hidden}.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(23,19,42,.7);color:#fff;cursor:pointer}
+.res{display:grid;gap:6px;margin-top:8px}.res>button{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;cursor:pointer;font:600 14px Inter,sans-serif;min-height:58px;color:var(--ink)}
+.res>button:hover{border-color:#CFC7DA}.res img{width:42px;height:42px;border-radius:8px;flex:none;object-fit:cover}.res small{display:block;font-weight:400;color:var(--muted)}.res .chip{justify-self:start;min-height:36px;padding:6px 14px;font-size:13px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;margin:10px 0 0;font-weight:400;font-size:15px;transition:border-color .15s,background .15s}
+.opt input{width:20px;height:20px;min-height:0;flex:none;margin-top:3px;accent-color:var(--ink)}
+.opt b{font:600 19px/1.3 "Cormorant Garamond",serif}
+.opt:has(input:checked){border-color:var(--ink);background:#FBFAFD}
+.small{font-size:13px;color:var(--muted)}
+.sum{border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:8px;background:var(--paper)}
+.row{display:flex;justify-content:space-between;gap:12px;margin:6px 0}.row b:last-child{white-space:nowrap}
+.qr{background:#fff;border-radius:22px;padding:22px;display:grid;justify-items:center;gap:10px;border:1px solid var(--line)}.qr img{width:220px;height:220px}
+.err{color:#A3172E;font-weight:600;min-height:22px;margin:10px 0 0;font-size:14px}
+.spin{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ink);margin:22px auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.btn{transition:none}}
 </style>
 </head>
 <body>
 <div class="bar" id="bar"></div>
-<header class="hd"><button class="logo" id="home">Presente de Fé<small>do @teatrodabiblia</small></button><button class="btn sm" id="hcta">Criar presente</button></header>
+<header class="hd"><button class="logo" id="home"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8C88C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M7 8.5h10"/></svg></i><span>Presente de Fé<small>do Teatro da Bíblia</small></span></button><button class="btn sm" id="hcta">Criar presente</button></header>
 <main id="v"></main>
 <script src="/assets/gift.js"></script>
 <script src="/assets/app.js"></script>

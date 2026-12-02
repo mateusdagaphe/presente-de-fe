@@ -8,9 +8,9 @@
 <meta property="og:title" content="Um presente de fé para você">
 <meta property="og:description" content="Toque para abrir seu presente.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/gift.css">
-<style>body{margin:0;background:#1E1230}.msg{color:#FFF8EC;font:18px/1.5 "Nunito Sans",sans-serif;text-align:center;padding:80px 24px;max-width:480px;margin:0 auto}.msg a{color:#E9B949;font-weight:800}</style>
+<style>body{margin:0;background:#FAF8F4}.msg{color:#17132A;font:17px/1.6 Inter,sans-serif;text-align:center;padding:96px 24px;max-width:460px;margin:0 auto}.msg a{color:#17132A;font-weight:600}</style>
 </head>
 <body>
 <main class="g-full" id="root"><p class="msg">Abrindo seu presente…</p></main>
@@ -25,7 +25,7 @@
     if (!ok) return fail(j.status === 'pending' ? 'Este presente ainda está sendo preparado. Tente de novo em alguns minutos.' : 'Presente não encontrado.');
     const d = j.gift;
     document.title = 'Um presente de fé para ' + d.to;
-    root.innerHTML = `<div class="g-pg">${Gift.html(d)}</div><button class="curt" aria-label="Abrir o presente"><span></span><span></span><em>Toque para abrir seu presente</em></button>`;
+    root.innerHTML = `<div class="g-pg">${Gift.html(d)}</div>${Gift.cover(d)}`;
     Gift.start(root, d);
   }).catch(() => fail('Não foi possível abrir o presente agora. Verifique a internet e tente de novo.'));
 }
