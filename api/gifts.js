@@ -75,7 +75,7 @@ export default async function handler(req, res) {
     const { error } = await sb.from('presentes').insert({ id, slug, status: 'pending', ...g, photos: urls });
     if (error) throw error;
 
-    const checkout = checkoutBase + (checkoutBase.includes('?') ? '&' : '?') + 'callback=' + id;
+    const checkout = checkoutBase + (checkoutBase.includes('?') ? '&' : '?') + 'callback=' + id + '&sck=' + id + '&email=' + encodeURIComponent(g.buyer_email);
     return send(res, 201, { id, slug, checkout });
   } catch (e) {
     console.error('gifts', e);
